@@ -47,9 +47,16 @@ test_that("alias table covers every eq5d 5L country", {
   expect_false(anyDuplicated(.vs_env$aliases$alias) > 0)
 })
 test_that("every eq5d 5L country is in the hand-written country table (drift check)", {
+  # A developer alarm for new eq5d value sets: a country missing from the table still
+  # works by its eq5d name (see below), so a new eq5d release must not fail CRAN checks
+  skip_on_cran()
   vt <- eq5d::valuesets(type = "VT", version = "5L")$Country
   base <- sub("_(cTTO|DCE|20[0-9]{2})$", "", vt)
   expect_true(all(base %in% .VS_COUNTRY_TABLE$base), info = paste(setdiff(base, .VS_COUNTRY_TABLE$base), collapse = ", "))
+})
+test_that("Uzbekistan (eq5d 0.17.1) resolves by name and ISO codes", {
+  skip_if_not("Uzbekistan" %in% eq5d::valuesets(type = "VT", version = "5L")$Country)
+  for (a in c("Uzbekistan", "UZ", "UZB", "uzbekistan")) expect_identical(p2e_value_set(a)$name, "Uzbekistan")
 })
 test_that("an unmapped eq5d country never stops the alias build", {
   withr::defer(.build_vs_aliases())

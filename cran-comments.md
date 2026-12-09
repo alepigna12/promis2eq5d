@@ -1,37 +1,28 @@
-This is a new submission.
+## Update
+
+This update (0.1.1) fixes the check failures that CRAN reported for 0.1.0
+(deadline 2027-01-11):
+
+* All flavors: a test required every EQ-5D-5L value set in 'eq5d' to be in the
+  package's country table, and 'eq5d' 0.17.1 added Uzbekistan. Uzbekistan is
+  now in the table, and that test no longer runs on CRAN, so a future 'eq5d'
+  value set cannot fail the checks (an unknown country already works by its
+  'eq5d' name; this is tested).
+* macOS (r-release, r-oldrel, M1mac): tests that compare refits with fixed
+  reference values from the fitting pipeline. The censored least absolute
+  deviations fit is non-convex and reaches a different local optimum on
+  macOS; that comparison is now skipped on CRAN (the shipped fits are not
+  affected). A comparison of random-search settings now uses a numerical
+  tolerance instead of `identical()`.
 
 ## Test environments
 
-* Local: Windows 11 x64, R 4.5.2 (2025-10-31 ucrt), x86_64-w64-mingw32.
-* win-builder: R-devel (2026-11-14 r90890 ucrt), Windows Server 2022 x64,
-  x86_64-w64-mingw32.
+* Local: Windows 11 x64, R 4.5.2 (2025-10-31 ucrt), with 'eq5d' 0.17.1.
+* win-builder: R-devel.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
-
-* win-builder R-devel: Status 1 NOTE, from the CRAN incoming feasibility
-  check:
-
-  * "New submission".
-  * "Possibly misspelled words in DESCRIPTION: Klapproth, et, al". These
-    are the surname of an author and the abbreviation "et al." in the
-    references of the Description; they are spelled correctly.
-
-* Local, `R CMD check --as-cran` on the built tarball, run with `NOT_CRAN`
-  unset and `_R_CHECK_CRAN_INCOMING_REMOTE_=false` (the remote incoming
-  checks could not be run here; no other `_R_CHECK_*` variables set, so
-  `_R_CHECK_FORCE_SUGGESTS_` has its default): Status OK, 0 errors |
-  0 warnings | 0 notes. The tests gave 1352 passed expectations and 26 skips.
-
-* Local, the same check with `_R_CHECK_DEPENDS_ONLY_=true` (recommended
-  packages such as MASS and Matrix stay available): Status OK, 0 errors |
-  0 warnings | 0 notes. Tests that need a Suggests package are skipped when
-  it is absent (168 skips in that run).
-
-The installed size is about 3.8 MB (the package ships the fits of three
-methods for France, Germany and the UK, and the training data); the source
-tarball is 3.3 MB.
+0 errors | 0 warnings | 0 notes (local, `R CMD check --as-cran`).
 
 ## Downloads
 

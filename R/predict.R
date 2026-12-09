@@ -125,7 +125,9 @@ SET_DESCRIPTIONS <- c(
 #' @param dimensions Also return the dimension levels (response methods only).
 #' @param set `NULL` or a predictor set, `"S1"` to `"S4"`.
 #' @param retrain Direct methods and a country without a shipped fit: refit
-#'   instead of using the crosswalk.
+#'   instead of using the crosswalk. A D03 refit (censored least absolute
+#'   deviations, a non-convex fit) can reach a slightly different solution on
+#'   different platforms; the shipped fits are the same everywhere.
 #' @param draw_type `"corrected"` or `"as_published"` (D03 and D12 only).
 #' @param id Name of a column identifying a person across rows. Missing values
 #'   are an error with `within_id = "common"`.

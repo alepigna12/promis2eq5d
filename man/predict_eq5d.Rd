@@ -55,7 +55,9 @@ Groups are ordered by first appearance. Missing values are an error.}
 \item{set}{\code{NULL} or a predictor set, \code{"S1"} to \code{"S4"}.}
 
 \item{retrain}{Direct methods and a country without a shipped fit: refit
-instead of using the crosswalk.}
+instead of using the crosswalk. A D03 refit (censored least absolute
+deviations, a non-convex fit) can reach a slightly different solution on
+different platforms; the shipped fits are the same everywhere.}
 
 \item{draw_type}{\code{"corrected"} or \code{"as_published"} (D03 and D12 only).}
 

@@ -4,7 +4,8 @@
 fx <- readRDS(test_path("fixtures", "pipeline_selection.rds"))
 
 test_that("the R09 grid is the pipeline's 30 configurations", {
-  expect_identical(.r09_configs(), fx$ml_configs); expect_length(.r09_configs(), 30L)
+  # equal, not identical: exp() can differ in the last bit across platforms (CRAN M1 mac)
+  expect_equal(.r09_configs(), fx$ml_configs, tolerance = 1e-12); expect_length(.r09_configs(), 30L)
 })
 
 test_that("the R09 grid leaves the caller's RNG alone and is R09's variant list, default first", {
