@@ -1,0 +1,60 @@
+# R CMD check on every push and pull request, and every Monday so that changes in
+# R-devel or in dependencies (for example a new 'eq5d' value set) show up before
+# CRAN reports them. Linux and Windows run the full test suite (NOT_CRAN=true),
+# including the developer checks that are skipped on CRAN. macOS runs the tests
+# as CRAN does: the D03 comparison with the frozen pipeline is expected to differ
+# there (a different local optimum of the CLAD fit).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+name: R-CMD-check
+
+permissions: read-all
+
+jobs:
+  R-CMD-check:
+    runs-on: ${{ matrix.config.os }}
+
+    name: ${{ matrix.config.os }} (R ${{ matrix.config.r }}, ${{ matrix.config.tests }} tests)
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {os: ubuntu-latest,  r: 'devel',   tests: 'full', not_cran: 'true', http-user-agent: 'release'}
+          - {os: ubuntu-latest,  r: 'release', tests: 'full', not_cran: 'true'}
+          - {os: ubuntu-latest,  r: 'oldrel-1', tests: 'full', not_cran: 'true'}
+          - {os: windows-latest, r: 'release', tests: 'full', not_cran: 'true'}
+          - {os: macos-latest,   r: 'release', tests: 'CRAN', not_cran: 'false'}
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      NOT_CRAN: ${{ matrix.config.not_cran }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.config.r }}
+          http-user-agent: ${{ matrix.config.http-user-agent }}
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+
+      - uses: r-lib/actions/check-r-package@v2
+        env:
+          NOT_CRAN: ${{ matrix.config.not_cran }}
+        with:
+          upload-snapshots: true
