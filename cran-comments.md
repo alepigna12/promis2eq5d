@@ -18,11 +18,19 @@ This update (0.1.1) fixes the check failures that CRAN reported for 0.1.0
 ## Test environments
 
 * Local: Windows 11 x64, R 4.5.2 (2025-10-31 ucrt), with 'eq5d' 0.17.1.
-* win-builder: R-devel.
+* win-builder: R-devel (2026-12-09 r91045 ucrt), Windows Server 2022 x64,
+  x86_64-w64-mingw32.
+* macOS builder: R 4.6.1 Patched (2026-07-27 r90311), macOS 26.6,
+  aarch64-apple-darwin23.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local, `R CMD check --as-cran`).
+0 errors | 0 warnings | 1 note
+
+* Days since last update: 0. This update fixes the check problems that CRAN
+  asked to be corrected for 0.1.0 (see above).
+
+The macOS builder check was OK, without notes.
 
 ## Downloads
 
