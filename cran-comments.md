@@ -27,7 +27,7 @@ This update (0.1.1) fixes the check failures that CRAN reported for 0.1.0
 
 0 errors | 0 warnings | 1 note
 
-* Days since last update: 0. This update fixes the check problems that CRAN
+* Days since last update: 1. This update fixes the check problems that CRAN
   asked to be corrected for 0.1.0 (see above).
 
 The macOS builder check was OK, without notes.
