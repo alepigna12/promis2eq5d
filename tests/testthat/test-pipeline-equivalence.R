@@ -10,11 +10,14 @@ test_that("R06 matches the pipeline (fit, mean and draws)", {
   skip_if_not_installed("ordinal"); skip_if_not_installed("pbivnorm"); skip_if_not_installed("Matrix")
   fx <- .fx("R06"); m <- .p2e_method("R06"); vs <- p2e_value_set(fx$vt)
   fit <- .refit(m, fx)
-  expect_equal(lapply(fit$dims, function(d) as.numeric(d$alpha)), fx$core$alpha, tolerance = 1e-10)
-  expect_equal(lapply(fit$dims, function(d) as.numeric(d$beta)), fx$core$beta, tolerance = 1e-10)
-  expect_equal(unclass(fit$coef), fx$core$coef, tolerance = 1e-10)
-  expect_equal(unclass(fit$R), fx$core$R, tolerance = 1e-10)
-  expect_equal(m$mean_utility(fit, fx$newdata, vs), fx$mean, tolerance = 1e-10)
+  # The ordinal and correlation fits are iterative: their last digits depend on the
+  # platform's maths libraries (about 1e-7 relative on Linux), so 1e-6 here; the
+  # simulated draws below must still match the pipeline exactly
+  expect_equal(lapply(fit$dims, function(d) as.numeric(d$alpha)), fx$core$alpha, tolerance = 1e-6)
+  expect_equal(lapply(fit$dims, function(d) as.numeric(d$beta)), fx$core$beta, tolerance = 1e-6)
+  expect_equal(unclass(fit$coef), fx$core$coef, tolerance = 1e-6)
+  expect_equal(unclass(fit$R), fx$core$R, tolerance = 1e-6)
+  expect_equal(m$mean_utility(fit, fx$newdata, vs), fx$mean, tolerance = 1e-6)
   n <- nrow(fx$newdata)
   prof <- withr::with_seed(fx$seed, m$simulate(fit, fx$newdata, fx$M, seq_len(n)))
   expect_equal(unname(.score(prof, vs)), fx$draws$u, tolerance = 1e-12)
